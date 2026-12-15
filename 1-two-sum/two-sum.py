@@ -1,10 +1,11 @@
-class Solution:
-    def twoSum(self, nums: list[int], target: int) -> list[int]:
+class Solution(object):
+    def twoSum(self, nums, target):
         lst=[]
-        for i in range(0,len(nums)):
-            for j in range(i+1,len(nums)):
-                if target==nums[i]+nums[j]:
-                    lst.extend([i,j])
-
+        for i in range(len(nums)):
+            x=target-nums[i]
+            if(x in nums and nums.index(x)!=i):
+                lst.extend([i,nums.index(x)])
+                break
+        lst.sort()
         return lst
         
